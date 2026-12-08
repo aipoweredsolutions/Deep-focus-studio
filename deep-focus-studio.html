@@ -541,6 +541,26 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
+/* Light card surfaces: colour stays in low-contrast backgrounds and borders;
+   all text continues to use the shared accessible text tokens. */
+:root{
+  --tint-sage:#F1F5EF; --tint-oat:#F8F3EB; --tint-mist:#EEF3F3; --tint-blush:#F8F0ED;
+  --tint-sage-border:#D6E0D4; --tint-oat-border:#E7DCCD; --tint-mist-border:#D4E1E1; --tint-blush-border:#E9D8D1;
+}
+[data-theme="dark"]{
+  --tint-sage:#283027; --tint-oat:#302B24; --tint-mist:#252F2F; --tint-blush:#332925;
+  --tint-sage-border:#465344; --tint-oat-border:#514737; --tint-mist-border:#405150; --tint-blush-border:#553F37;
+}
+.card[data-tone="sage"],.tone-sage{background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.card[data-tone="oat"],.tone-oat{background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.card[data-tone="mist"],.tone-mist{background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.card[data-tone="blush"],.tone-blush{background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.metric:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.metric:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.metric:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.metric:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.metric:hover{filter:brightness(.985)}
+
 /* ==========================================================================
    Deep Focus Studio
    ========================================================================== */
@@ -681,6 +701,16 @@ body.focus-mode .focus-exit{display:flex;justify-content:flex-end}
 
 .seg button{gap:6px}
 @media (max-width:719px){.mode-tabs button{padding:0 12px;font-size:13px;white-space:nowrap}.shortcut-list{display:none}.timer-stage{padding:24px 12px 20px;gap:20px}.btn-xl{min-width:0}}
+
+/* A little colour keeps work areas easy to scan without competing with the timer. */
+.today-stats>div:nth-child(4n+1),.proj-stats div:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.today-stats>div:nth-child(4n+2),.proj-stats div:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.today-stats>div:nth-child(4n+3),.proj-stats div:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.today-stats>div:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.items .proj-card:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.items .proj-card:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.items .proj-card:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.items .proj-card:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
 </style>
 </head>
 <body>
