@@ -541,25 +541,83 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
-/* Light card surfaces: colour stays in low-contrast backgrounds and borders;
-   all text continues to use the shared accessible text tokens. */
+/* ==========================================================================
+   Soft editorial colour system
+   Eight muted hues map to content. Colour lives in surfaces, borders, stripes,
+   icons, bars and chart series. Body text keeps the neutral text tokens.
+   ========================================================================== */
 :root{
-  --tint-sage:#F1F5EF; --tint-oat:#F8F3EB; --tint-mist:#EEF3F3; --tint-blush:#F8F0ED;
-  --tint-sage-border:#D6E0D4; --tint-oat-border:#E7DCCD; --tint-mist-border:#D4E1E1; --tint-blush-border:#E9D8D1;
+  --hue-sage-bg:#E5EDE3;--hue-sage-bd:#C9D8C5;--hue-sage-ink:#3D5437;--hue-sage-solid:#658A5B;
+  --hue-terracotta-bg:#F5E4DD;--hue-terracotta-bd:#EAC7B8;--hue-terracotta-ink:#793F27;--hue-terracotta-solid:#C16339;
+  --hue-indigo-bg:#E2E5F4;--hue-indigo-bd:#C3C9E8;--hue-indigo-ink:#3B4898;--hue-indigo-solid:#6878C5;
+  --hue-teal-bg:#DBEDEC;--hue-teal-bd:#B3DAD6;--hue-teal-ink:#26534D;--hue-teal-solid:#3E8B82;
+  --hue-rose-bg:#F5E5E9;--hue-rose-bd:#EBC8D2;--hue-rose-ink:#843048;--hue-rose-solid:#C3607B;
+  --hue-amber-bg:#F7EDD9;--hue-amber-bd:#EFD9AF;--hue-amber-ink:#654C12;--hue-amber-solid:#A47920;
+  --hue-lavender-bg:#EBE6F5;--hue-lavender-bd:#D5CAEA;--hue-lavender-ink:#5B3E98;--hue-lavender-solid:#896DC3;
+  --hue-sky-bg:#E1EDF6;--hue-sky-bd:#C0D8EC;--hue-sky-ink:#255377;--hue-sky-solid:#3A85C6;
 }
 [data-theme="dark"]{
-  --tint-sage:#283027; --tint-oat:#302B24; --tint-mist:#252F2F; --tint-blush:#332925;
-  --tint-sage-border:#465344; --tint-oat-border:#514737; --tint-mist-border:#405150; --tint-blush-border:#553F37;
+  --hue-sage-bg:#353E30;--hue-sage-bd:#485741;--hue-sage-ink:#C3D3BC;--hue-sage-solid:#7FA374;
+  --hue-terracotta-bg:#45362A;--hue-terracotta-bd:#674735;--hue-terracotta-ink:#E8C2B7;--hue-terracotta-solid:#CC7A57;
+  --hue-indigo-bg:#323741;--hue-indigo-bd:#414963;--hue-indigo-ink:#C0C8E9;--hue-indigo-solid:#7D8DCE;
+  --hue-teal-bg:#2B3F38;--hue-teal-bd:#335952;--hue-teal-ink:#A7D7D3;--hue-teal-solid:#4AA79E;
+  --hue-rose-bg:#453636;--hue-rose-bd:#68484D;--hue-rose-ink:#EAC2CA;--hue-rose-solid:#CF7C93;
+  --hue-amber-bg:#473E26;--hue-amber-bd:#6C582D;--hue-amber-ink:#EFD0A4;--hue-amber-solid:#D9A441;
+  --hue-lavender-bg:#3B3842;--hue-lavender-bd:#534A64;--hue-lavender-ink:#D6C8EA;--hue-lavender-solid:#9B82CC;
+  --hue-sky-bg:#313E43;--hue-sky-bd:#3F5767;--hue-sky-ink:#BAD5E9;--hue-sky-solid:#6AA3D2;
 }
-.card[data-tone="sage"],.tone-sage{background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.card[data-tone="oat"],.tone-oat{background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.card[data-tone="mist"],.tone-mist{background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.card[data-tone="blush"],.tone-blush{background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.metric:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.metric:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.metric:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:hover{filter:brightness(.985)}
+[data-hue="sage"]{--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+[data-hue="terracotta"]{--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+[data-hue="indigo"]{--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+[data-hue="teal"]{--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+[data-hue="rose"]{--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+[data-hue="amber"]{--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+[data-hue="lavender"]{--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+[data-hue="sky"]{--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+.nav>li:nth-child(8n+1),.tabbar>a:nth-child(8n+1){--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+.nav>li:nth-child(8n+2),.tabbar>a:nth-child(8n+2){--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+.nav>li:nth-child(8n+3),.tabbar>a:nth-child(8n+3){--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+.nav>li:nth-child(8n+4),.tabbar>a:nth-child(8n+4){--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+.nav>li:nth-child(8n+5),.tabbar>a:nth-child(8n+5){--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+.nav>li:nth-child(8n+6),.tabbar>a:nth-child(8n+6){--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+.nav>li:nth-child(8n+7),.tabbar>a:nth-child(8n+7){--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+.nav>li:nth-child(8n+8),.tabbar>a:nth-child(8n+8){--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+
+/* Tiles take their hue surface, border and a 3px top stripe. */
+.card[data-hue],.metric[data-hue],.stat[data-hue],.idea[data-hue],.menu-section[data-hue],.act-card[data-hue],.habit-card[data-hue],.proj-card[data-hue],.result-hero[data-hue],.hobby[data-hue],.book[data-hue],.entry[data-hue],.suggestion[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{
+  background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 0 3px 0 var(--h-solid),var(--shadow)}
+.card-flat[data-hue],.stat[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{box-shadow:inset 0 3px 0 var(--h-solid)}
+.menu-section[data-hue] .menu-section-head,.act-card[data-hue] .band{background:color-mix(in srgb,var(--h-bd) 45%,var(--h-bg))}
+.metric[data-hue]:hover{filter:brightness(.98)}
+/* Light theme: tints are darker than white, so small secondary text and status colours step down slightly. */
+[data-theme="light"] [data-hue]{--text-2:#5A5C54;--warning:#76551A;--accent-strong:#4F5A4D}
+[data-theme="dark"] [data-hue]{--error:#EBA095}
+/* Icon badges */
+:is(.cat-badge,.activity-icon,.empty-icon,.ms-mark)[data-hue],[data-hue] :is(.cat-badge,.activity-icon,.empty-icon):not(.alt){background:var(--h-bd);color:var(--h-ink)}
+[data-hue] .ms-mark,.ms-mark[data-hue]{border-color:var(--h-solid);color:var(--h-ink)}
+[data-hue] .metric-top .ic,[data-hue] .card-head h2 .ic,[data-hue] .card-head h3 .ic{color:var(--h-ink)}
+/* Progress, rings, legends, sparklines */
+[data-hue] .bar{background:color-mix(in srgb,var(--h-bd) 55%,var(--surface));border-color:var(--h-bd)}
+[data-hue] .bar:not(.done):not(.taupe)>span{background:var(--h-solid)}
+[data-hue] .ring .ring-bg,[data-hue] .big-ring .bg{stroke:var(--h-bd)}
+[data-hue] .ring .ring-fg,[data-hue] .big-ring .fg{stroke:var(--h-solid)}
+[data-hue] .legend .sw:not(.taupe):not(.line){background:var(--h-solid)}
+/* Pills and tags (status pills keep their meaning) */
+[data-hue] :is(.pill,.tag):not(.pill-success):not(.pill-warn):not(.pill-error):not(.pill-accent){background:var(--h-bd);color:var(--h-ink);border-color:transparent}
+/* Category chips */
+.chip[data-hue]{background:var(--h-bg);border-color:var(--h-bd)}
+.chip[data-hue] .ic{color:var(--h-ink)}
+.chip[data-hue]:hover{border-color:var(--h-solid)}
+.chip[data-hue][aria-pressed="true"]{background:var(--h-ink);border-color:var(--h-ink);color:var(--on-accent)}
+.chip[data-hue][aria-pressed="true"] .ic{color:inherit}
+/* Navigation */
+.nav>li>a .ic{color:var(--h-solid)}
+.nav>li>a:hover{background:var(--h-bg)}
+.nav>li>a[aria-current="page"]{background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 3px 0 0 var(--h-solid)}
+.nav>li>a[aria-current="page"] .ic{color:var(--h-ink)}
+.tabbar>a .ic{color:var(--h-solid)}
+.tabbar>a[aria-current="page"]{color:var(--h-ink)}
+.tabbar>a[aria-current="page"] .ic{color:var(--h-ink)}
 
 /* ==========================================================================
    Deep Focus Studio
@@ -701,16 +759,6 @@ body.focus-mode .focus-exit{display:flex;justify-content:flex-end}
 
 .seg button{gap:6px}
 @media (max-width:719px){.mode-tabs button{padding:0 12px;font-size:13px;white-space:nowrap}.shortcut-list{display:none}.timer-stage{padding:24px 12px 20px;gap:20px}.btn-xl{min-width:0}}
-
-/* A little colour keeps work areas easy to scan without competing with the timer. */
-.today-stats>div:nth-child(4n+1),.proj-stats div:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.today-stats>div:nth-child(4n+2),.proj-stats div:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.today-stats>div:nth-child(4n+3),.proj-stats div:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.today-stats>div:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.items .proj-card:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.items .proj-card:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.items .proj-card:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.items .proj-card:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
 </style>
 </head>
 <body>
@@ -1300,17 +1348,18 @@ function drawCharts(root = document) {
   $$('.chart[data-chart]', root).forEach(el => {
     const spec = CHARTS.get(el.dataset.chart); if (!spec) return;
     const w = Math.max(240, Math.floor(el.clientWidth));
-    el.innerHTML = buildChartSvg(spec, w) + '<div class="chart-tip" aria-hidden="true"></div>';
-    bindChartTip(el, spec);
+    const hue = getComputedStyle(el).getPropertyValue('--h-solid').trim();
+    el.innerHTML = buildChartSvg(spec, w, hue) + '<div class="chart-tip" aria-hidden="true"></div>';
+    bindChartTip(el, spec, hue);
   });
 }
-function buildChartSvg(spec, W) {
+function buildChartSvg(spec, W, hue = '') {
   const H = spec.height || 220;
   const kind = spec.kind || 'num';
   const P = { l: 44, r: 10, t: 10, b: 26 };
   const iw = W - P.l - P.r, ih = H - P.t - P.b;
   const n = spec.labels.length;
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
   let max = 0;
   for (let i = 0; i < n; i++) {
     if (spec.stacked) { const s = spec.series.reduce((a, se) => a + (se.values[i] || 0), 0); max = Math.max(max, s); }
@@ -1377,9 +1426,9 @@ function roundedTopRect(x, y, w, h, r) {
   if (r <= 0) return `M${x} ${y}h${w}v${h}h${-w}Z`;
   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
 }
-function bindChartTip(el, spec) {
+function bindChartTip(el, spec, hue = '') {
   const tip = el.querySelector('.chart-tip');
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
   el.querySelectorAll('.hit').forEach(r => {
     const show = () => {
       el.querySelectorAll('.hit.active').forEach(a => a.classList.remove('active'));
@@ -1406,7 +1455,7 @@ function sparkline(values, kind = 'dur') {
   let d = '', pen = false;
   values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)} ${Y(v)} `; pen = true; });
   const last = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--accent-strong)"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--h-solid,var(--accent))" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--h-ink,var(--accent-strong))"/></svg>`;
 }
 function ring(pct, label, sub) {
   const r = 42, c = 2 * Math.PI * r;
@@ -1414,6 +1463,27 @@ function ring(pct, label, sub) {
 }
 let resizeTimer = null;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawCharts(), 150); });
+
+
+/* ==========================================================================
+   Hue system: maps content to one of eight muted hues (see CSS data-hue).
+   ========================================================================== */
+const HUES = ['sage', 'indigo', 'amber', 'teal', 'rose', 'lavender', 'terracotta', 'sky'];
+function hueOfKey(key, map) {
+  if (map) { if (map[key]) return map[key]; for (const k in map) if (k.endsWith('-') && String(key).startsWith(k)) return map[k]; }
+  let h = 0; const s = String(key || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return HUES[h % HUES.length];
+}
+const HUE_GROUPS = ['.stats>.stat', '.metrics>.metric', '.today-stats>*', '.proj-stats>div', '.habit-stats>div', '.overview>div', '.suggestions>.suggestion'];
+function applyHues(root, map) {
+  root.querySelectorAll('.card[aria-labelledby]:not(form):not([data-hue])').forEach(el => {
+    el.dataset.hue = hueOfKey(el.getAttribute('aria-labelledby'), map);
+  });
+  HUE_GROUPS.forEach(sel => {
+    root.querySelectorAll(sel).forEach((el, i) => { if (!el.dataset.hue) el.dataset.hue = HUES[i % HUES.length]; });
+  });
+}
 
 </script>
 <script>
@@ -1669,6 +1739,7 @@ function findByKey(key, root) {
   if (key.startsWith('#')) return document.getElementById(key.slice(1));
   return $$('[data-action]', root).find(e => focusKey(e) === key) || null;
 }
+const HUE_CARDS = { 'hero-h': 'sage', 'today-h': 'indigo', 'pri-h': 'amber', 'up-h': 'teal', 'wk-h': 'sky', 'ap-h': 'terracotta', 'rs-h': 'lavender', 'timer-h': 'sage', 'in-d': 'indigo', 'in-w': 'teal', 'in-c': 'sage', 'in-p': 'amber', 'in-dw': 'terracotta', 'in-pj': 'lavender', 'in-tk': 'rose', 'ic-h': 'rose', 'cap-h': 'sky', 'last-h': 'sage', 'notes-h': 'amber', 'ps-h': 'indigo', 'pt-h': 'teal', 'work-h': 'sky' };
 function render({ focusTitle = false } = {}) {
   const r = currentRoute(); const main = $('#main');
   const ae = document.activeElement; const key = ae && main.contains(ae) ? focusKey(ae) : null;
@@ -1677,6 +1748,7 @@ function render({ focusTitle = false } = {}) {
   try { html = VIEWS[r.view].render(r.params); }
   catch (e) { console.error(e); html = emptyState({ iconName: 'alert', title: 'Something went wrong showing this page', text: esc(e.message) + '. Your data has not been changed. Try another page or reload.' }); }
   main.innerHTML = html;
+  applyHues(main, HUE_CARDS);
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === r.view || (a.dataset.nav === 'more' && !TABBAR[r.view])) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const navItem = NAV.find(n => n.id === r.view);
   baseTitle = `${navItem ? navItem.label : 'Dashboard'} · Deep Focus Studio`;
