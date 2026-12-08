@@ -84,7 +84,7 @@ Insights measure time on the timer only. They don’t judge how much you got don
 ### Settings
 - **Timer:** focus, short and long break lengths, how many sessions before a long break, a daily focus target, and whether breaks and the next focus session start automatically.
 - **Notifications:** chime on or off, volume, a test button, and desktop notifications.
-- Theme (light, dark or match your device), page tips and the welcome guide.
+- Theme (light, dark or match your device), five colour palettes (white, light pink, light purple, light sage and light teal), page tips and the welcome guide.
 - Backup and restore, sample data, and reset.
 
 ---
